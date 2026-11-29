@@ -81,7 +81,7 @@ object ProfTextStyles {
 
     // Headline
     val headlineRegular = TextStyle(
-        fontFamily = FontFamily.Default,
+        fontFamily = FontFamily(Font(R.font.poppins_regular)),
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 20.sp,
@@ -136,7 +136,7 @@ object ProfTextStyles {
         letterSpacing = 0.sp
     )
     val caption2Bold = TextStyle(
-        fontFamily = FontFamily.Default,
+        fontFamily = FontFamily(Font(R.font.poppins_bold)),
         fontWeight = FontWeight.Bold,
         fontSize = 12.sp,
         lineHeight = 16.sp,

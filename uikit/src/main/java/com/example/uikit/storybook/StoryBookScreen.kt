@@ -16,12 +16,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.uikit.R
 import com.example.uikit.components.PrimaryButton
+import com.example.uikit.components.ProfCard
 import com.example.uikit.components.ProfCheckbox
+import com.example.uikit.components.ProfLogoutButton
 import com.example.uikit.components.ProfPagination
+import com.example.uikit.components.ProfSelect
 import com.example.uikit.components.ProfTextField
 import com.example.uikit.components.ProfTimer
 
@@ -116,5 +121,28 @@ fun StoryBookScreen(
         ProfTimer(
             time = "00:00"
         )
+        Text(text = "6. Третичная кнопка", fontWeight = FontWeight.Medium)
+
+        ProfLogoutButton(
+            text = "Logout",
+            onClick = {}
+        )
+        Text(text = "7. Селектор", fontWeight = FontWeight.Medium)
+
+        ProfSelect(
+            label = "from",
+            value = "mon, nov 4,2019",
+            onClick = {}
+        )
+
+        Text(text = "8. Карточка", fontWeight = FontWeight.Medium)
+        ProfCard(
+            "Schedule",
+            "Easily schedule event/games\n" +
+                    "then find like minded players for battle. You up for it?",
+            painter = painterResource(R.drawable.ic_card_shedule),
+            onClick = {}
+        )
+
     }
 }

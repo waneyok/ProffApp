@@ -9,8 +9,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.uikit.theme.Primary
 
 /**
  * Назначение: Поинты для экранов
@@ -31,11 +31,11 @@ fun ProfPagination(
     ) {
         for(i in 0 until totalDots){
             Box(
-                modifier = modifier
+                modifier = Modifier
                     .size(10.dp)
                     .clip(CircleShape)
                     .background(
-                        if (i == selectedIndex) Color(0xFFFA5075) else Color(0xFFFA5075).copy(alpha = 0.35f)
+                        if (i == selectedIndex) Primary else Primary.copy(alpha = 0.35f)
                     )
             )
         }
