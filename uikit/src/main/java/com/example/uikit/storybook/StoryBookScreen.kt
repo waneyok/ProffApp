@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.uikit.R
 import com.example.uikit.components.PrimaryButton
+import com.example.uikit.components.ProfBottomBar
 import com.example.uikit.components.ProfCard
 import com.example.uikit.components.ProfCheckbox
 import com.example.uikit.components.ProfLogoutButton
@@ -40,6 +41,7 @@ import com.example.uikit.components.ProfTimer
 fun StoryBookScreen(
     modifier: Modifier = Modifier
 ) {
+    var selectedTab by remember { mutableStateOf(0) }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -138,10 +140,23 @@ fun StoryBookScreen(
         Text(text = "8. Карточка", fontWeight = FontWeight.Medium)
         ProfCard(
             "Schedule",
-            "Easily schedule event/games\n" +
-                    "then find like minded players for battle. You up for it?",
+            "Easily schedule event/games then find like minded players for battle. You up for it?",
             painter = painterResource(R.drawable.ic_card_shedule),
             onClick = {}
+        )
+        Text(text = "9. Навигационная панель", fontWeight = FontWeight.Medium)
+
+
+
+// 2. Внутри Column / LazyColumn выводим саму панель:
+        ProfBottomBar(
+            selectedIndex = selectedTab,
+            onItemSelected = { index ->
+                selectedTab = index
+            },
+            onCenterClick = {
+                // Для витрины оставляем пустым
+            }
         )
 
     }
