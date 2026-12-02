@@ -30,7 +30,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.proffapp.R
 import com.example.proffapp.domain.usecases.AuthValidator
 import com.example.uikit.components.PrimaryButton
 import com.example.uikit.components.ProfTextField
@@ -46,10 +45,7 @@ import com.example.uikit.theme.White
  */
 @Composable
 fun LoginScreen(
-    onLoginSuccess: () -> Unit,
-    onNavigateToRegister: () -> Unit,
-    modifier: Modifier = Modifier,
-    onForgotPasswordClick: () -> Unit = {}
+    modifier: Modifier = Modifier
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -144,7 +140,7 @@ fun LoginScreen(
                         lineHeight = 18.sp
                     ),
                     color = Black,
-                    modifier = Modifier.clickable { onForgotPasswordClick() }
+                    modifier = Modifier.clickable {  }
                 )
             }
 
@@ -160,9 +156,6 @@ fun LoginScreen(
                     onClick = {
                         emailError = validator.validateEmail(email)
                         passwordError = validator.validatePassword(password)
-                        if (emailError == null && passwordError == null) {
-                            onLoginSuccess()
-                        }
                     },
                     enabled = true
                 )
@@ -196,7 +189,7 @@ fun LoginScreen(
                         modifier = Modifier
                             .size(36.dp)
                             .clip(CircleShape)
-                            .clickable { onLoginSuccess() }
+                            .clickable {  }
                     )
 
                     Spacer(modifier = Modifier.width(16.dp))
@@ -207,7 +200,7 @@ fun LoginScreen(
                         modifier = Modifier
                             .size(36.dp)
                             .clip(CircleShape)
-                            .clickable { onLoginSuccess() }
+                            .clickable {  }
                     )
                 }
 
@@ -232,7 +225,7 @@ fun LoginScreen(
                         lineHeight = 18.sp
                     ),
                     color = Primary,
-                    modifier = Modifier.clickable { onNavigateToRegister() }
+                    modifier = Modifier.clickable {  }
                 )
             }
         }
