@@ -1,0 +1,55 @@
+package com.example.proffapp.presentation.ui
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.uikit.R
+import com.example.uikit.theme.gradient
+
+/**
+ * Назначение: Экран заставки
+ * Дата создания: 03-12-2026
+ * Автор: Романов Иван
+ */
+@Composable
+fun SplashScreen(
+    modifier: Modifier = Modifier
+){
+    Column(
+    modifier = modifier
+        .fillMaxSize()
+        .background(gradient)
+    ) {
+        Spacer(modifier = Modifier.weight(1f))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(R.drawable.ic_logo),
+                contentDescription = "Logo",
+                contentScale = ContentScale.Fit
+            )
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+        Image(
+            painter = painterResource(R.drawable.ic_graphics_splash),
+            contentDescription = "Graphics",
+            contentScale = ContentScale.FillWidth,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+    }
+}

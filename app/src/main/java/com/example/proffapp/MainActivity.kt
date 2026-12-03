@@ -8,7 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.example.proffapp.presentation.ui.auth.LoginScreen
+import com.example.proffapp.presentation.ui.CreateLoginScreen
+import com.example.proffapp.presentation.ui.SplashScreen
 import com.example.uikit.theme.ProffAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,11 +19,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             ProffAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    LoginScreen(
-                        modifier = Modifier.padding(innerPadding)
+                    SplashScreen(
+                        modifier = Modifier.padding()
                     )
                 }
             }
+
         }
     }
 }
