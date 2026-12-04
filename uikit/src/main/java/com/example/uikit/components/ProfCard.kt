@@ -72,7 +72,7 @@ fun ProfCard(
                         lineHeight = 12.sp,
                         letterSpacing = -0.3f.sp
                     ),
-                    maxLines = 3,
+                    maxLines = 4,
                     color = White
                 )
                 Spacer(modifier = Modifier.weight(1f))

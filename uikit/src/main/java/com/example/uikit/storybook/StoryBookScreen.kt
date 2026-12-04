@@ -141,7 +141,7 @@ fun StoryBookScreen(
         ProfCard(
             "Schedule",
             "Easily schedule event/games then find like minded players for battle. You up for it?",
-            painter = painterResource(R.drawable.ic_card_shedule),
+            painter = painterResource(R.drawable.card_schedule),
             onClick = {}
         )
         Text(text = "9. Навигационная панель", fontWeight = FontWeight.Medium)
