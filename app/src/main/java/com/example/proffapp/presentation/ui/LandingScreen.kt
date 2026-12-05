@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.example.uikit.R
 import com.example.uikit.components.ProfBottomBar
 import com.example.uikit.components.ProfCard
+import com.example.uikit.components.ProfNavigationBar
 import com.example.uikit.theme.Black
 import com.example.uikit.theme.Primary
 import com.example.uikit.theme.ProfTextStyles
@@ -41,7 +42,6 @@ import com.example.uikit.theme.White
  * Дата: 04-12-26
  * Автор: Романов Иван
  */
-@Preview(showBackground = true)
 @Composable
 fun LandingScreen(
     modifier: Modifier = Modifier
@@ -137,12 +137,13 @@ fun LandingScreen(
         }
         Spacer(modifier = Modifier.height(5.dp))
         //Navigation
-        ProfBottomBar(
-            selectedIndex = 0,
-            onItemSelected = {},
-            onCenterClick = {},
-//            modifier = Modifier.navigationBarsPadding()
-        )
+//        ProfBottomBar(
+//            selectedIndex = 0,
+//            onItemSelected = {},
+//            onCenterClick = {},
+////            modifier = Modifier.navigationBarsPadding()
+//        )
+        ProfNavigationBar()
 
     }
 }
