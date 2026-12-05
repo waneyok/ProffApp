@@ -61,7 +61,7 @@ fun ProfCard(
                     text = label,
                     style = ProfTextStyles.caption2Bold.copy(
                         lineHeight = 14.sp,
-                        letterSpacing = -0.3f.sp
+                        letterSpacing = (-0.3).sp
                     ),
                     maxLines = 1,
                     color = White
@@ -72,7 +72,7 @@ fun ProfCard(
                     text = description,
                     style = ProfTextStyles.caption2Regular.copy(
                         lineHeight = 12.sp,
-                        letterSpacing = -0.3f.sp
+                        letterSpacing = (-0.3).sp
                     ),
                     maxLines = 4,
                     color = White
