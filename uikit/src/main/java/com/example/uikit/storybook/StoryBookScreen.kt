@@ -22,10 +22,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.uikit.R
 import com.example.uikit.components.PrimaryButton
-import com.example.uikit.components.ProfBottomBar
 import com.example.uikit.components.ProfCard
 import com.example.uikit.components.ProfCheckbox
 import com.example.uikit.components.ProfLogoutButton
+import com.example.uikit.components.ProfNavigationBar
 import com.example.uikit.components.ProfPagination
 import com.example.uikit.components.ProfSelect
 import com.example.uikit.components.ProfTextField
@@ -112,7 +112,7 @@ fun StoryBookScreen(
                 checked = true,
                 onCheckedChange = {}
             )
-            Spacer(modifier = modifier.width(10.dp))
+            Spacer(modifier = Modifier.width(10.dp))
             ProfCheckbox(
                 checked = false,
                 onCheckedChange = {}
@@ -149,15 +149,7 @@ fun StoryBookScreen(
 
 
 // 2. Внутри Column / LazyColumn выводим саму панель:
-        ProfBottomBar(
-            selectedIndex = selectedTab,
-            onItemSelected = { index ->
-                selectedTab = index
-            },
-            onCenterClick = {
-                // Для витрины оставляем пустым
-            }
-        )
+        ProfNavigationBar()
 
     }
 }

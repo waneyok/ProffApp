@@ -31,6 +31,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.proffapp.core.logger.AppLogger
 import com.example.proffapp.domain.usecases.AuthValidator
 import com.example.uikit.components.PrimaryButton
 import com.example.uikit.components.ProfTextField
@@ -109,6 +110,7 @@ fun LoginScreen(
                 onValueChange = {
                     email = it
                     emailError = null
+                    AppLogger.e("Validator", "Ошибка валидации", "неккоректный формат email")
                 },
                 placeholder = "Email",
                 errorMessage = emailError
@@ -158,6 +160,7 @@ fun LoginScreen(
                     onClick = {
                         emailError = validator.validateEmail(email)
                         passwordError = validator.validatePassword(password)
+                        AppLogger.d("PrimaryButton", "Кнопка нажата", "Кнопка войти")
                     },
                     enabled = true
                 )

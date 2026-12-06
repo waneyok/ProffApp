@@ -21,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -28,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.proffapp.core.logger.AppLogger
 import com.example.uikit.R
 import com.example.uikit.components.ProfBottomBar
 import com.example.uikit.components.ProfCard
@@ -46,6 +48,9 @@ import com.example.uikit.theme.White
 fun LandingScreen(
     modifier: Modifier = Modifier
 ){
+    LaunchedEffect(Unit) {
+        AppLogger.i("LandingScreen", "Загрузился экран","Успешный переход")
+    }
     Column(
         modifier = modifier
             .fillMaxSize()
