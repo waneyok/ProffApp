@@ -160,7 +160,12 @@ fun LoginScreen(
                     onClick = {
                         emailError = validator.validateEmail(email)
                         passwordError = validator.validatePassword(password)
-                        AppLogger.d("PrimaryButton", "Кнопка нажата", "Кнопка войти")
+                        AppLogger.d("LoginScreen", "Кнопка нажата", "Кнопка войти")
+                        try {
+
+                        }catch (e: Exception){
+                            AppLogger.e("LoginScreen","Ошибка входа", e.message?: "Неизвестная ошибка")
+                        }
                     },
                     enabled = true
                 )

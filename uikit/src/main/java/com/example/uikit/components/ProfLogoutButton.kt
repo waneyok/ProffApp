@@ -29,13 +29,12 @@ import com.example.uikit.theme.ProfTextStyles
 
 @Composable
 fun ProfLogoutButton(
-    text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ){
     Box(
         modifier = modifier
-            .size(89.dp, 24.dp)
+            .size(90.dp, 24.dp)
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ){
@@ -51,7 +50,7 @@ fun ProfLogoutButton(
             Spacer(modifier = Modifier.width(18.dp))
 
             Text(
-                text = text,
+                text = "Logout",
                 style = ProfTextStyles.headlineRegular.copy(
                     letterSpacing = -0.3f.sp,
                     lineHeight = 24.sp

@@ -126,7 +126,6 @@ fun StoryBookScreen(
         Text(text = "6. Третичная кнопка", fontWeight = FontWeight.Medium)
 
         ProfLogoutButton(
-            text = "Logout",
             onClick = {}
         )
         Text(text = "7. Селектор", fontWeight = FontWeight.Medium)
