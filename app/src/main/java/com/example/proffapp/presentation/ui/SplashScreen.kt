@@ -8,12 +8,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.navigation.NavController
+import com.example.proffapp.presentation.navigation.Routes
 import com.example.uikit.R
 import com.example.uikit.theme.gradient
+import kotlinx.coroutines.delay
 
 /**
  * Назначение: Экран заставки
@@ -22,8 +26,15 @@ import com.example.uikit.theme.gradient
  */
 @Composable
 fun SplashScreen(
+    navController: NavController,
     modifier: Modifier = Modifier
 ){
+    LaunchedEffect(Unit) {
+        delay(1000)
+        navController.navigate(Routes.ONBOARDING) {
+            popUpTo(Routes.SPLASH) { inclusive = true }
+        }
+    }
     Column(
     modifier = modifier
         .fillMaxSize()

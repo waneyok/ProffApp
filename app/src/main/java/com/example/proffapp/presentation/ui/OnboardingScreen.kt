@@ -33,6 +33,9 @@ import com.example.uikit.theme.Black
 import com.example.uikit.theme.Primary
 import com.example.uikit.theme.ProfTextStyles
 import com.example.uikit.theme.White
+import androidx.navigation.NavController
+import com.example.proffapp.presentation.navigation.Routes
+
 
 /**
  * Назначение: Экраны для обучения (Single Responsibility: отображение экрана)
@@ -42,6 +45,7 @@ import com.example.uikit.theme.White
 
 @Composable
 fun OnboardingScreen(
+    navController: NavController,
     modifier: Modifier = Modifier
 ){
     var step by remember { mutableIntStateOf(0) }
@@ -52,21 +56,24 @@ fun OnboardingScreen(
             title = "Get Paid! Playing Video Game",
             description = "Earn points and real cash when you win a battle with no delay in cashing out",
             step = step,
-            onClick = { step++ }
+            onClick = { step++ },
+            navController = navController
         )
         1 -> OnboardingPage(
             img = painterResource(R.drawable.ic_onboarding_2),
             title = "Schedule Games With Friends" ,
             description = "Easily create an upcoming event and get ready for battle. Yeah! real combat fella.",
             step = step,
-            onClick = { step++ }
+            onClick = { step++ },
+            navController = navController
         )
         2 -> OnboardingPage(
             img = painterResource(R.drawable.ic_onboarding_3),
             title = "Text, Audio and Video Chat",
             description = "Intuitive real life experience on mobile. Chat with fellow gamers before and after combat for free!",
             step = step,
-            onClick = { step++ }
+            onClick = { step++ },
+            navController = navController
         )
     }
 }
@@ -78,6 +85,7 @@ private fun OnboardingPage(
     description: String,
     step: Int,
     onClick: () -> Unit,
+    navController: NavController,
     modifier: Modifier = Modifier
 ){
     Column(
@@ -132,7 +140,11 @@ private fun OnboardingPage(
         if (step == 2) {
             PrimaryButton(
                 text = "Let’s Combat!",
-                onClick = { },
+                onClick = {
+                    navController.navigate(Routes.CREATE){
+                            popUpTo(Routes.LOGIN) { inclusive = true }
+                    }
+                },
                 enabled = true
             )
         } else {

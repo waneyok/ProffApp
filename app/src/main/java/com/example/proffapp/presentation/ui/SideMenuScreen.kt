@@ -32,6 +32,7 @@ import com.example.uikit.theme.Black
 import com.example.uikit.theme.Gold
 import com.example.uikit.theme.Primary
 import com.example.uikit.theme.ProfTextStyles
+import androidx.navigation.NavController
 
 /**
  * Назначение: Экран гамбургера
@@ -41,6 +42,7 @@ import com.example.uikit.theme.ProfTextStyles
 
 @Composable
 fun SideMenuScreen(
+    navController: NavController,
     modifier: Modifier = Modifier
 ){
     Column(

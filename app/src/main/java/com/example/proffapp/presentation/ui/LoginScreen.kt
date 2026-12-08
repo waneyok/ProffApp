@@ -39,7 +39,7 @@ import com.example.uikit.theme.Black
 import com.example.uikit.theme.Primary
 import com.example.uikit.theme.ProfTextStyles
 import com.example.uikit.theme.White
-
+import androidx.navigation.NavController
 /**
  * Назначение: Экран авторизации пользователя (Single Responsibility: отображение формы входа и запуск клиентской валидации)
  * Дата: 30-11-2026
@@ -47,6 +47,7 @@ import com.example.uikit.theme.White
  */
 @Composable
 fun LoginScreen(
+    navController: NavController,
     modifier: Modifier = Modifier
 ) {
     var email by remember { mutableStateOf("") }

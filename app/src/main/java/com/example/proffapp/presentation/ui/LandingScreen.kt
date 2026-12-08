@@ -38,6 +38,7 @@ import com.example.uikit.theme.Black
 import com.example.uikit.theme.Primary
 import com.example.uikit.theme.ProfTextStyles
 import com.example.uikit.theme.White
+import androidx.navigation.NavController
 
 /**
  * Назначение: Главный экран с выбором карт
@@ -46,6 +47,7 @@ import com.example.uikit.theme.White
  */
 @Composable
 fun LandingScreen(
+    navController: NavController,
     modifier: Modifier = Modifier
 ){
     LaunchedEffect(Unit) {
