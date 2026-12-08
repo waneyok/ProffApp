@@ -1,9 +1,13 @@
 package com.example.proffapp.presentation.navigation
 
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.proffapp.core.logger.AppLogger
 import com.example.proffapp.presentation.ui.CreateLoginScreen
@@ -20,11 +24,20 @@ import com.example.proffapp.presentation.ui.SplashScreen
  */
 
 @Composable
-fun AppNavigation(){
+fun AppNavigation(
+    modifier: Modifier = Modifier
+){
     val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
     NavHost(
         navController = navController,
-        startDestination = Routes.SPLASH
+        startDestination = Routes.SPLASH,
+        modifier = if (currentRoute == Routes.SPLASH) {
+            Modifier
+        } else {
+            Modifier.statusBarsPadding()
+        }
     ){
         composable(Routes.SPLASH){
             LaunchedEffect(Unit) {
@@ -54,7 +67,9 @@ fun AppNavigation(){
             LaunchedEffect(Unit) {
                 AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
             }
-            LandingScreen(navController = navController)
+            LandingScreen(navController = navController,
+//                modifier = modifier.statusBarsPadding()
+            )
         }
         composable(Routes.HAMBURGER){
             LaunchedEffect(Unit) {

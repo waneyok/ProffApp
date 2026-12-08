@@ -69,6 +69,9 @@ fun SideMenuScreen(
                     contentDescription = "Close",
                     tint = Primary,
                     modifier = Modifier.size(26.dp)
+                        .clickable{
+                            navController.popBackStack()
+                        }
                 )
             }
         }
