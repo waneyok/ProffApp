@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.proffapp.domain.usecases.AuthValidator
+import com.example.proffapp.presentation.navigation.Routes
 import com.example.uikit.R
 import com.example.uikit.components.PrimaryButton
 import com.example.uikit.components.ProfTextField
@@ -203,7 +204,9 @@ fun CreateLoginScreen(
                             lineHeight = 18.sp
                         ),
                         color = Primary,
-                        modifier = Modifier.clickable{}
+                        modifier = Modifier.clickable{
+                            navController.navigate(Routes.LOGIN)
+                        }
                     )
                 }
             }

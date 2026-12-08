@@ -39,6 +39,7 @@ import com.example.uikit.theme.Primary
 import com.example.uikit.theme.ProfTextStyles
 import com.example.uikit.theme.White
 import androidx.navigation.NavController
+import com.example.proffapp.presentation.navigation.Routes
 
 /**
  * Назначение: Главный экран с выбором карт
@@ -73,7 +74,9 @@ fun LandingScreen(
                 contentDescription = "Hamburger",
                 tint = Primary,
                 modifier = Modifier
-                    .clickable{}
+                    .clickable{
+                        navController.navigate(Routes.HAMBURGER)
+                    }
             )
             Spacer(modifier = Modifier.weight(1f))
             Box(

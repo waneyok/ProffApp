@@ -40,6 +40,8 @@ import com.example.uikit.theme.Primary
 import com.example.uikit.theme.ProfTextStyles
 import com.example.uikit.theme.White
 import androidx.navigation.NavController
+import com.example.proffapp.presentation.navigation.Routes
+
 /**
  * Назначение: Экран авторизации пользователя (Single Responsibility: отображение формы входа и запуск клиентской валидации)
  * Дата: 30-11-2026
@@ -167,6 +169,7 @@ fun LoginScreen(
                         }catch (e: Exception){
                             AppLogger.e("LoginScreen","Ошибка входа", e.message?: "Неизвестная ошибка")
                         }
+                        navController.navigate(Routes.LANDING)
                     },
                     enabled = true
                 )
