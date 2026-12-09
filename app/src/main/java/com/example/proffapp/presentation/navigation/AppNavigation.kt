@@ -20,6 +20,7 @@ import com.example.proffapp.presentation.ui.OnboardingScreen
 import com.example.proffapp.presentation.ui.ScheduleGameScreen
 import com.example.proffapp.presentation.ui.SideMenuScreen
 import com.example.proffapp.presentation.ui.SplashScreen
+import com.example.proffapp.presentation.ui.SuccessfulScreen
 
 /**
  * Назначение: Главный граф навигации приложения
@@ -51,7 +52,7 @@ fun AppNavigation(
     }
     NavHost(
         navController = navController,
-        startDestination = Routes.SPLASH,
+        startDestination = Routes.SUCCESSFUL,
         modifier = if (currentRoute == Routes.SPLASH) {
             Modifier
         } else {
@@ -100,6 +101,12 @@ fun AppNavigation(
                 AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
             }
             ScheduleGameScreen(navController = navController)
+        }
+        composable(Routes.SUCCESSFUL){
+            LaunchedEffect(Unit) {
+                AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
+            }
+            SuccessfulScreen(navController = navController)
         }
     }
 }

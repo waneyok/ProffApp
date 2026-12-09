@@ -23,4 +23,5 @@ val gradient = Brush.linearGradient(
     )
 )
 val Primary = Color(0xFFFA5075)
+val PrimaryBack = Color(0xFFFA5075).copy(alpha = 0.7f)
 val Gold = Color(0xFFF4C73E)

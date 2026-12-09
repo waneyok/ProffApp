@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.proffapp.core.logger.AppLogger
+import com.example.proffapp.presentation.navigation.Routes
 import com.example.uikit.R
 import com.example.uikit.components.PrimaryButton
 import com.example.uikit.components.ProfCheckbox
@@ -37,6 +40,8 @@ import com.example.uikit.theme.ProfTextStyles
  * Назначение: Экран для создания новой игры
  * Дата создания: 09-12-2026
  * Автор: Романов Иван
+ * @param navController - контроллер для навигации
+ * @param modifier - внешние изменения
  */
 
 @Composable
@@ -49,10 +54,15 @@ fun ScheduleGameScreen(
     var winningPrice by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
     var isAgree by remember { mutableStateOf(false) }
+    var gameNameError by remember { mutableStateOf<String?>(null) }
+    var categoryError by remember { mutableStateOf<String?>(null) }
+    var winningPriceError by remember { mutableStateOf<String?>(null) }
+    var descriptionError by remember { mutableStateOf<String?>(null) }
     Column(
         modifier = modifier
             .padding(horizontal = 30.dp)
             .imePadding()
+            .verticalScroll(rememberScrollState())
     ) {
         Icon(
             painter = painterResource(R.drawable.ic_back),
@@ -79,6 +89,7 @@ fun ScheduleGameScreen(
             value = gameName,
             onValueChange = {
                 gameName = it
+                gameNameError = null
             },
             placeholder = "Game Name"
         )
@@ -87,6 +98,7 @@ fun ScheduleGameScreen(
             value = category,
             onValueChange = {
                 category = it
+                categoryError = null
             },
             placeholder = "Category"
         )
@@ -95,6 +107,7 @@ fun ScheduleGameScreen(
             value = winningPrice,
             onValueChange = {
                 winningPrice = it
+                winningPriceError = null
             },
             placeholder = "Winning Price"
         )
@@ -130,6 +143,7 @@ fun ScheduleGameScreen(
             value = description,
             onValueChange = {
                 description = it
+                descriptionError = null
             },
             placeholder = "Description"
         )
@@ -174,7 +188,12 @@ fun ScheduleGameScreen(
             PrimaryButton(
                 text = "Publish",
                 onClick = {
-                    AppLogger.d("ScheduleGameScreen","Click","Публикация игры")
+                    AppLogger.i("ScheduleGameScreen","Click","Публикация игры")
+                    if (gameName.isNotEmpty() && category.isNotEmpty() && winningPrice.isNotEmpty() && description.isNotEmpty()){
+                        navController.navigate(Routes.SUCCESSFUL)
+                    }else{
+
+                    }
                 },
                 enabled = true
             )

@@ -76,6 +76,5 @@ fun SplashScreen(
             contentScale = ContentScale.FillWidth,
             modifier = Modifier.fillMaxWidth()
         )
-
     }
 }
