@@ -33,6 +33,7 @@ import com.example.uikit.theme.Gold
 import com.example.uikit.theme.Primary
 import com.example.uikit.theme.ProfTextStyles
 import androidx.navigation.NavController
+import com.example.proffapp.presentation.navigation.Routes
 
 /**
  * Назначение: Экран гамбургера
@@ -132,7 +133,9 @@ fun SideMenuScreen(
         NavButton(
             icon = painterResource(R.drawable.ic_schedule),
             text = "Schedule",
-            {}
+            {
+                navController.navigate(Routes.SCHEDULE)
+            }
         )
         Spacer(modifier = Modifier.height(40.dp))
         NavButton(
@@ -173,6 +176,7 @@ fun SideMenuScreen(
             ProfLogoutButton(
                 {
                     AppLogger.d("SideMenuScreen", "Клик","Выход")
+                    navController.navigate(Routes.LOGIN)
                 }
             )
         }

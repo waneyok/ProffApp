@@ -1,10 +1,13 @@
 package com.example.proffapp.presentation.navigation
 
+import android.content.Context
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -14,6 +17,7 @@ import com.example.proffapp.presentation.ui.CreateLoginScreen
 import com.example.proffapp.presentation.ui.LandingScreen
 import com.example.proffapp.presentation.ui.LoginScreen
 import com.example.proffapp.presentation.ui.OnboardingScreen
+import com.example.proffapp.presentation.ui.ScheduleGameScreen
 import com.example.proffapp.presentation.ui.SideMenuScreen
 import com.example.proffapp.presentation.ui.SplashScreen
 
@@ -27,9 +31,24 @@ import com.example.proffapp.presentation.ui.SplashScreen
 fun AppNavigation(
     modifier: Modifier = Modifier
 ){
+    val context = LocalContext.current
+    val prefs = context.getSharedPreferences("proff_prefs", Context.MODE_PRIVATE)
+
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
+
+    // Динамически отслеживаем переходы и сохраняем состояние
+    LaunchedEffect(currentRoute) {
+        if (currentRoute != null && currentRoute != Routes.SPLASH) {
+            prefs.edit().putString("last_screen", currentRoute).apply()
+
+            // Если пользователь ушел дальше Onboarding — ставим отметку прохождения
+            if (currentRoute != Routes.ONBOARDING) {
+                prefs.edit().putBoolean("onboarding_done", true).apply()
+            }
+        }
+    }
     NavHost(
         navController = navController,
         startDestination = Routes.SPLASH,
@@ -37,6 +56,7 @@ fun AppNavigation(
             Modifier
         } else {
             Modifier.statusBarsPadding()
+                .navigationBarsPadding()
         }
     ){
         composable(Routes.SPLASH){
@@ -67,15 +87,19 @@ fun AppNavigation(
             LaunchedEffect(Unit) {
                 AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
             }
-            LandingScreen(navController = navController,
-//                modifier = modifier.statusBarsPadding()
-            )
+            LandingScreen(navController = navController)
         }
         composable(Routes.HAMBURGER){
             LaunchedEffect(Unit) {
                 AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
             }
             SideMenuScreen(navController = navController)
+        }
+        composable(Routes.SCHEDULE){
+            LaunchedEffect(Unit) {
+                AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
+            }
+            ScheduleGameScreen(navController = navController)
         }
     }
 }

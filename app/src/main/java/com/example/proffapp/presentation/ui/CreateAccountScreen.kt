@@ -28,6 +28,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.proffapp.core.logger.AppLogger
 import com.example.proffapp.domain.usecases.AuthValidator
 import com.example.proffapp.presentation.navigation.Routes
 import com.example.uikit.R
@@ -172,8 +173,15 @@ fun CreateLoginScreen(
                     onClick = {
                         emailError = validator.validateEmail(email)
                         passwordError = validator.validatePassword(password)
-                        if (password != confirmPassword){
-                            passwordError = "Пароли не соответсвуют "
+                        try {
+                            if (password != confirmPassword){
+                                passwordError = "Пароли не соответсвуют "
+                            }
+                            if (email.isNotEmpty() && password.isNotEmpty()){
+                                navController.navigate(Routes.LANDING)
+                            }
+                        }catch (e: Exception){
+                            AppLogger.e("LoginScreen","Ошибка входа", e.message?: "Неизвестная ошибка")
                         }
                     },
                     enabled = true

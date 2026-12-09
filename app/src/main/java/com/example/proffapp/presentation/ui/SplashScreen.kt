@@ -1,5 +1,6 @@
 package com.example.proffapp.presentation.ui
 
+import android.content.Context
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -12,6 +13,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavController
 import com.example.proffapp.presentation.navigation.Routes
@@ -29,9 +31,22 @@ fun SplashScreen(
     navController: NavController,
     modifier: Modifier = Modifier
 ){
+    val context = LocalContext.current
+    val prefs = context.getSharedPreferences("proff_prefs", Context.MODE_PRIVATE)
+
     LaunchedEffect(Unit) {
-        delay(1000)
-        navController.navigate(Routes.ONBOARDING) {
+        delay(2000)
+
+        val isDone = prefs.getBoolean("onboarding_done", false)
+        val lastScreen = prefs.getString("last_screen", Routes.LOGIN) ?: Routes.LOGIN
+
+        val targetScreen = if (!isDone) {
+            Routes.ONBOARDING
+        } else {
+            lastScreen
+        }
+
+        navController.navigate(targetScreen) {
             popUpTo(Routes.SPLASH) { inclusive = true }
         }
     }

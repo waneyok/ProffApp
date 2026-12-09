@@ -165,11 +165,13 @@ fun LoginScreen(
                         passwordError = validator.validatePassword(password)
                         AppLogger.d("LoginScreen", "Кнопка нажата", "Кнопка войти")
                         try {
-
+                            if (email.isNotEmpty() && password.isNotEmpty()){
+                                navController.navigate(Routes.LANDING)
+                            }
                         }catch (e: Exception){
                             AppLogger.e("LoginScreen","Ошибка входа", e.message?: "Неизвестная ошибка")
                         }
-                        navController.navigate(Routes.LANDING)
+
                     },
                     enabled = true
                 )
@@ -239,7 +241,9 @@ fun LoginScreen(
                         lineHeight = 18.sp
                     ),
                     color = Primary,
-                    modifier = Modifier.clickable {  }
+                    modifier = Modifier.clickable {
+                        navController.navigate(Routes.CREATE)
+                    }
                 )
             }
         }
