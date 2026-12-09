@@ -86,7 +86,7 @@ fun LandingScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.avatars),
+                        painter = painterResource(R.drawable.avtars),
                         contentDescription = "Avatar",
                         modifier = Modifier
                             .size(24.dp, 24.dp)

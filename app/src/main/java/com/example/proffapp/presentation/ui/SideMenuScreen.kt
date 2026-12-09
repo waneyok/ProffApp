@@ -85,7 +85,7 @@ fun SideMenuScreen(
         ) {
             Row() {
                 Image(
-                    painter = painterResource(R.drawable.avatars),
+                    painter = painterResource(R.drawable.avtars),
                     contentDescription = "Avatar",
                     modifier = Modifier.size(56.dp)
                 )

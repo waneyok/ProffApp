@@ -52,7 +52,7 @@ fun AppNavigation(
     }
     NavHost(
         navController = navController,
-        startDestination = Routes.SUCCESSFUL,
+        startDestination = Routes.SPLASH,
         modifier = if (currentRoute == Routes.SPLASH) {
             Modifier
         } else {
