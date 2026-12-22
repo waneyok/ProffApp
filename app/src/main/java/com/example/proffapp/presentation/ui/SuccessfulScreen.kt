@@ -28,7 +28,6 @@ import androidx.navigation.NavController
 import com.example.proffapp.presentation.navigation.Routes
 import com.example.uikit.R
 import com.example.uikit.components.PrimaryButton
-import com.example.uikit.theme.Primary
 import com.example.uikit.theme.PrimaryBack
 import com.example.uikit.theme.ProfTextStyles
 import com.example.uikit.theme.White

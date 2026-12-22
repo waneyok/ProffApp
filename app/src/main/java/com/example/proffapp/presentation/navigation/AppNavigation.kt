@@ -39,16 +39,18 @@ fun AppNavigation(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
-    // Динамически отслеживаем переходы и сохраняем состояние
     LaunchedEffect(currentRoute) {
-        if (currentRoute != null && currentRoute != Routes.SPLASH) {
-            prefs.edit().putString("last_screen", currentRoute).apply()
+        if (currentRoute != null && currentRoute != Routes.SPLASH && currentRoute != Routes.ONBOARDING) {
 
-            // Если пользователь ушел дальше Onboarding — ставим отметку прохождения
-            if (currentRoute != Routes.ONBOARDING) {
-                prefs.edit().putBoolean("onboarding_done", true).apply()
+            prefs.edit().putBoolean("onboarding_done", true).apply()
+
+            if (currentRoute == Routes.LOGIN || currentRoute == Routes.CREATE) {
+                prefs.edit().putString("last_screen", currentRoute).apply()
+            } else {
+                prefs.edit().putString("last_screen", Routes.LANDING).apply()
             }
         }
+
     }
     NavHost(
         navController = navController,

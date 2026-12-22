@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.proffapp.core.logger.AppLogger
-import com.example.proffapp.domain.usecases.AuthValidator
+import com.example.proffapp.domain.usecase.AuthValidator
 import com.example.proffapp.presentation.navigation.Routes
 import com.example.uikit.R
 import com.example.uikit.components.PrimaryButton
@@ -59,6 +59,7 @@ fun CreateLoginScreen(
 
     var emailError by remember { mutableStateOf<String?>(null) }
     var passwordError by remember { mutableStateOf<String?>(null) }
+    var confirmPasswordError by remember { mutableStateOf<String?>(null) }
 
     val validator = remember { AuthValidator() }
 
@@ -173,12 +174,16 @@ fun CreateLoginScreen(
                     onClick = {
                         emailError = validator.validateEmail(email)
                         passwordError = validator.validatePassword(password)
+                        confirmPasswordError = if (password != confirmPassword) {
+                            "Пароли не соответствуют"
+                        } else {
+                            null
+                        }
                         try {
-                            if (password != confirmPassword){
-                                passwordError = "Пароли не соответсвуют "
-                            }
-                            if (email.isNotEmpty() && password.isNotEmpty()){
-                                navController.navigate(Routes.LANDING)
+                            if (emailError == null && passwordError == null && confirmPasswordError == null){
+                                navController.navigate(Routes.LANDING){
+                                    popUpTo(Routes.CREATE) { inclusive = true }
+                                }
                             }
                         }catch (e: Exception){
                             AppLogger.e("LoginScreen","Ошибка входа", e.message?: "Неизвестная ошибка")

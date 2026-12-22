@@ -88,8 +88,7 @@ fun StoryBookScreen(
         ProfTextField(
             value = "Неактивное поле",
             onValueChange = {},
-            placeholder = "Full Name",
-            enabled = false
+            placeholder = "Full Name"
         )
         Text(text = "3. Точки", fontWeight = FontWeight.Medium)
 

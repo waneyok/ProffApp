@@ -31,16 +31,16 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import com.example.proffapp.core.logger.AppLogger
-import com.example.proffapp.domain.usecases.AuthValidator
+import com.example.proffapp.domain.usecase.AuthValidator
+import com.example.proffapp.presentation.navigation.Routes
 import com.example.uikit.components.PrimaryButton
 import com.example.uikit.components.ProfTextField
 import com.example.uikit.theme.Black
 import com.example.uikit.theme.Primary
 import com.example.uikit.theme.ProfTextStyles
 import com.example.uikit.theme.White
-import androidx.navigation.NavController
-import com.example.proffapp.presentation.navigation.Routes
 
 /**
  * Назначение: Экран авторизации пользователя (Single Responsibility: отображение формы входа и запуск клиентской валидации)
@@ -165,7 +165,7 @@ fun LoginScreen(
                         passwordError = validator.validatePassword(password)
                         AppLogger.d("LoginScreen", "Кнопка нажата", "Кнопка войти")
                         try {
-                            if (email.isNotEmpty() && password.isNotEmpty()){
+                            if (emailError == null && passwordError == null){
                                 navController.navigate(Routes.LANDING)
                             }
                         }catch (e: Exception){

@@ -35,7 +35,7 @@ fun SplashScreen(
     val prefs = context.getSharedPreferences("proff_prefs", Context.MODE_PRIVATE)
 
     LaunchedEffect(Unit) {
-        delay(2000)
+        delay(1500)
 
         val isDone = prefs.getBoolean("onboarding_done", false)
         val lastScreen = prefs.getString("last_screen", Routes.LOGIN) ?: Routes.LOGIN
@@ -45,6 +45,7 @@ fun SplashScreen(
         } else {
             lastScreen
         }
+
 
         navController.navigate(targetScreen) {
             popUpTo(Routes.SPLASH) { inclusive = true }

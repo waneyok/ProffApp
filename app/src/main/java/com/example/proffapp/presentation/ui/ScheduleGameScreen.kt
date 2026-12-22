@@ -191,8 +191,6 @@ fun ScheduleGameScreen(
                     AppLogger.i("ScheduleGameScreen","Click","Публикация игры")
                     if (gameName.isNotEmpty() && category.isNotEmpty() && winningPrice.isNotEmpty() && description.isNotEmpty()){
                         navController.navigate(Routes.SUCCESSFUL)
-                    }else{
-
                     }
                 },
                 enabled = true

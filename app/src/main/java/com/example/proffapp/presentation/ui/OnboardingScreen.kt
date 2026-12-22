@@ -26,6 +26,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import com.example.proffapp.presentation.navigation.Routes
 import com.example.uikit.R
 import com.example.uikit.components.PrimaryButton
 import com.example.uikit.components.ProfPagination
@@ -33,8 +35,6 @@ import com.example.uikit.theme.Black
 import com.example.uikit.theme.Primary
 import com.example.uikit.theme.ProfTextStyles
 import com.example.uikit.theme.White
-import androidx.navigation.NavController
-import com.example.proffapp.presentation.navigation.Routes
 
 
 /**
@@ -49,7 +49,6 @@ fun OnboardingScreen(
     modifier: Modifier = Modifier
 ){
     var step by remember { mutableIntStateOf(0) }
-
     when (step) {
         0 -> OnboardingPage(
             img = painterResource(R.drawable.ic_onboarding_1),
