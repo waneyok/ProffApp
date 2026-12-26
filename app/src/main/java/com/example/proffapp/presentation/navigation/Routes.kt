@@ -14,4 +14,5 @@ object Routes {
     const val HAMBURGER = "hamburger"
     const val SCHEDULE = "schedule"
     const val SUCCESSFUL = "successful"
+    const val DISCOVER = "discover"
 }

@@ -147,7 +147,9 @@ fun SideMenuScreen(
         NavButton(
             icon = painterResource(R.drawable.ic_location_pin),
             text = "Discover Combat",
-            {}
+            {
+                navController.navigate(Routes.DISCOVER)
+            }
         )
         Spacer(modifier = Modifier.height(40.dp))
         NavButton(

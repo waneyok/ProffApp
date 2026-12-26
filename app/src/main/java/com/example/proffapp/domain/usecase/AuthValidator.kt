@@ -26,5 +26,4 @@ class AuthValidator {
         }
         return null
     }
-    
 }

@@ -137,7 +137,9 @@ fun LandingScreen(
                 "Discover  Combats",
                 "Find out what’s new and compete among players with new challenges and earn cash with game points ",
                 painter = painterResource(R.drawable.card_discover),
-                onClick = {}
+                onClick = {
+                    navController.navigate(Routes.DISCOVER)
+                }
             )
             Spacer(modifier = Modifier.height(10.dp))
             ProfCard(

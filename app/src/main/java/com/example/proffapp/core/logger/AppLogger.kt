@@ -17,4 +17,5 @@ object AppLogger {
     fun e(tag: String, event: String, details: String){
         Log.e(tag, "[$tag]: $event -  $details")
     }
+
 }

@@ -102,7 +102,12 @@ fun ProfTextField(
         if(errorMessage != null){
             Text(
                 text = errorMessage,
-                color = Error
+                color = Error,
+                style = ProfTextStyles.textRegular.copy(
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                    letterSpacing = 0.sp
+                ),
             )
         }
     }

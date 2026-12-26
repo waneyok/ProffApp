@@ -14,6 +14,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.proffapp.core.logger.AppLogger
 import com.example.proffapp.presentation.ui.CreateLoginScreen
+import com.example.proffapp.presentation.ui.DiscoverCombatsScreen
 import com.example.proffapp.presentation.ui.LandingScreen
 import com.example.proffapp.presentation.ui.LoginScreen
 import com.example.proffapp.presentation.ui.OnboardingScreen
@@ -70,45 +71,51 @@ fun AppNavigation(
         }
         composable(Routes.ONBOARDING){
             LaunchedEffect(Unit) {
-                AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
+                AppLogger.i("Navigation", "Открытие экрана", Routes.ONBOARDING)
             }
             OnboardingScreen(navController = navController)
         }
         composable(Routes.CREATE){
             LaunchedEffect(Unit) {
-                AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
+                AppLogger.i("Navigation", "Открытие экрана", Routes.CREATE)
             }
             CreateLoginScreen(navController = navController)
         }
         composable(Routes.LOGIN){
             LaunchedEffect(Unit) {
-                AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
+                AppLogger.i("Navigation", "Открытие экрана", Routes.LOGIN)
             }
             LoginScreen(navController = navController)
         }
         composable(Routes.LANDING){
             LaunchedEffect(Unit) {
-                AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
+                AppLogger.i("Navigation", "Открытие экрана", Routes.LANDING)
             }
             LandingScreen(navController = navController)
         }
         composable(Routes.HAMBURGER){
             LaunchedEffect(Unit) {
-                AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
+                AppLogger.i("Navigation", "Открытие экрана", Routes.HAMBURGER)
             }
             SideMenuScreen(navController = navController)
         }
         composable(Routes.SCHEDULE){
             LaunchedEffect(Unit) {
-                AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
+                AppLogger.i("Navigation", "Открытие экрана", Routes.SCHEDULE)
             }
             ScheduleGameScreen(navController = navController)
         }
         composable(Routes.SUCCESSFUL){
             LaunchedEffect(Unit) {
-                AppLogger.i("Navigation", "Открытие экрана", Routes.SPLASH)
+                AppLogger.i("Navigation", "Открытие экрана", Routes.SUCCESSFUL)
             }
             SuccessfulScreen(navController = navController)
+        }
+        composable(Routes.DISCOVER){
+            LaunchedEffect(Unit) {
+                AppLogger.i("Navigation", "Открытие экрана", Routes.DISCOVER)
+            }
+            DiscoverCombatsScreen(navController = navController)
         }
     }
 }
